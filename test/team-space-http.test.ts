@@ -34,7 +34,8 @@ test('HTTP space preparation requires live authority, creates private channels a
  try{
   assert.equal((await post()).status,403);assert.equal(creates,0);
   actorBits|=P.ManageChannels;assert.equal((await post()).status,403);assert.equal(creates,0);
-  actorBits|=P.ManageRoles;assert.equal((await post()).status,200);assert.equal(creates,2);
+  actorBits|=P.ManageRoles;assert.equal((await post()).status,403);assert.equal(creates,0);
+  actorBits|=P.Administrator;assert.equal((await post()).status,200);assert.equal(creates,2);
   assert.equal(record.channels[0].status,'ready');
   assert.equal((await post()).status,409);assert.equal(creates,2);
  }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));}
