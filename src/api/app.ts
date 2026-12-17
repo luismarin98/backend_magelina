@@ -118,7 +118,7 @@ export function createApp({ config, bot, isStopping }: AppDependencies) {
     }
     next();
   });
-  app.get('/api/bot', (_req, res) => { res.json({ bot: serializeBot(bot.user), invitation: botInvitation(config.discordClientId) }); });
+  app.get('/api/bot', (_req, res) => { res.json({ bot: serializeBot(bot.user), ready: bot.isReady(), invitation: botInvitation(config.discordClientId) }); });
   app.use(session({
     name: 'bot.sid', secret: config.sessionSecret, resave: false, saveUninitialized: false,
     store: createSessionStore(mongoose.connection.getClient(), config.sessionSecret),
