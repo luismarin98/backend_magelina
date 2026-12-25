@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { BaseInteraction, Guild } from 'discord.js';
-import { interactionGuild } from '../src/bot/guild.js';
+import { interactionGuild } from '../src/presentation/bot/guild.js';
 
 const id = '100000000000000001';
 type GuildInteraction = Pick<BaseInteraction, 'guild' | 'guildId' | 'client'>;

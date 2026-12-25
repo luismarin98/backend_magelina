@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { MongoClient } from 'mongodb';
 import session from 'express-session';
 import type { SessionData } from 'express-session';
-import { createSessionStore, deserializeSession } from '../src/auth/session-store.js';
+import { createSessionStore, deserializeSession } from '../src/infrastructure/auth/session-store.js';
 
 test('las sesiones cifradas se guardan y se recuperan sin doble JSON.parse', async (t) => {
   // Driver real con operaciones Mongo simuladas: prueba el cifrado de produccion sin red ni base de datos.

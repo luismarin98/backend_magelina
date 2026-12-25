@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canManageGuild, getGlobalRole } from '../src/auth/discord.js';
-import { readConfig } from '../src/config/env.js';
+import { canManageGuild, getGlobalRole } from '../src/infrastructure/auth/discord.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
 
 test('los permisos de servidor no conceden administracion global', () => {
   const config = { ownerIds: ['100000000000000001'], operatorIds: ['100000000000000002'] };

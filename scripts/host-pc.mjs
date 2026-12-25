@@ -46,7 +46,7 @@ async function prepare() {
 
 async function check(requireTunnel = true) {
   const env = parseEnv(await readFile(envPath, 'utf8'));
-  const { readConfig } = await import('../dist/config/env.js');
+  const { readConfig } = await import('../dist/infrastructure/config/env.js');
   const config = readConfig(env);
   if (!config.production || !config.trustProxy || config.bindHost !== '127.0.0.1' || config.port !== 3000 ||
       config.dashboardOrigin !== 'https://magelina.vercel.app' ||
@@ -55,7 +55,7 @@ async function check(requireTunnel = true) {
   }
   const extractor = resolve(root, env.YTDLP_PATH || '.tools/yt-dlp.exe');
   if (env.MUSIC_ENGINE === 'lavalink') {
-    const { lavalinkOptions } = await import('../dist/modules/music/lavalink.js');
+    const { lavalinkOptions } = await import('../dist/infrastructure/music/lavalink.js');
     const node = lavalinkOptions(env);
     const response = await fetch(`http://${node.url}/v4/info`, { headers: { Authorization: node.auth }, signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw new Error('Lavalink local no esta listo. Ejecuta npm run lavalink:start.');

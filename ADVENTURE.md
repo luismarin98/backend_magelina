@@ -68,7 +68,7 @@ En esta entrega se publica la **inscripción al gremio del juego**, no el ingres
 ### Inventario, fabricación y compraventa global
 **Mi aventura > Inventario y comercio** ofrece Inventario, Taller, Mercado global y Mis ofertas a ambos oficios. No exige un servidor ni otorga ventajas por permisos de Discord. Cambiar de oficio no reinicia materiales, monedas, ofertas ni el tiempo de recolección. Los diseños privados no se convierten en objetos automáticamente: solo los cosméticos aprobados tienen una receta global predefinida. No se permiten estadísticas, recetas, saldos ni propietarios enviados por el cliente.
 
-Valores iniciales centralizados en `src/modules/adventure/economy-rules.ts`:
+Valores iniciales centralizados en `src/domain/adventure/economy-rules.ts`:
 - Recolectar entrega 2 maderas y 2 hierbas cada 10 minutos; no concede monedas.
 - Un amuleto de madera o cosmético aprobado requiere 2 maderas + 2 hierbas por unidad. Son cosméticos sin efectos de combate.
 - Venta al sistema: madera 2 monedas, hierba 1, cosmético 5. Fabricar no genera arbitraje: los materiales cuestan 6 monedas al venderlos separados.

@@ -1,4 +1,4 @@
-import type { ArticleChange, WorkChange, GlobalRole } from '../src/types/contracts.js';
+import type { ArticleChange, WorkChange, GlobalRole } from '../src/shared/types/contracts.js';
 
 // Se verifican con tsc; no son pruebas de ejecucion.
 const accept: WorkChange = { status: 'accepted', version: 0, assigneeId: '100000000000000001' };

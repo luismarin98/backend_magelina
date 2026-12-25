@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ChannelType, Collection, PermissionFlagsBits as P, PermissionsBitField, type Guild, type Message, type TextChannel } from 'discord.js';
-import { captureTranscript, assertMessageReadable, archiveAndDeleteChannel, preserveAttachment, transcriptChannels, type TranscriptStore } from '../src/modules/support/transcript.js';
+import { captureTranscript, assertMessageReadable, archiveAndDeleteChannel, preserveAttachment, transcriptChannels, type TranscriptStore } from '../src/application/support/transcript.js';
 import { Writable } from 'node:stream';
 import { GridFSBucket, ObjectId } from 'mongodb';
 import type { Attachment } from 'discord.js';
-import { SupportTicket } from '../src/database/models/SupportTicket.js';
-import type { supportContext } from '../src/modules/support/service.js';
+import { SupportTicket } from '../src/infrastructure/database/models/SupportTicket.js';
+import type { supportContext } from '../src/application/support/service.js';
 
 const guildId = '100000000000000001', userId = '100000000000000002', moderatorId = '100000000000000003', channelId = '100000000000000004';
 function message(index: number) {

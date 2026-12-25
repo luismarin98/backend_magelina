@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MessageFlags, PermissionFlagsBits as P, type ChatInputCommandInteraction, type Interaction } from 'discord.js';
-import { managerCommand, musicCommand } from '../src/bot/commands.js';
-import { commandAccess, handleSlash } from '../src/bot/slash.js';
-import { GuildPolicy } from '../src/database/models/GuildPolicy.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { emptyGrants } from '../src/modules/permissions/rules.js';
+import { managerCommand, musicCommand } from '../src/presentation/bot/commands.js';
+import { commandAccess, handleSlash } from '../src/presentation/bot/slash.js';
+import { GuildPolicy } from '../src/infrastructure/database/models/GuildPolicy.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { emptyGrants } from '../src/domain/permissions/rules.js';
 
 const config = { ownerIds: ['100000000000000009'], dashboardOrigin: 'https://magelina.example' };
 function interaction(command = 'magelina', subcommand = 'ayuda', nativeManager = false) {

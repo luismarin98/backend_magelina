@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { createWorldAccess } from '../src/modules/adventure/world.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { createWorldAccess } from '../src/presentation/adventure/world.js';
 
 test('country access checks actual Discord membership and bot presence without a bot-owner bypass', async t => {
   t.mock.method(BotControl, 'findOne', (() => ({ lean: async () => null })) as never);

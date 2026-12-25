@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { followupInput, newFollowupInput } from '../src/modules/moderation/followup-rules.js';
+import { followupInput, newFollowupInput } from '../src/domain/moderation/followup-rules.js';
 const reviewAt = new Date(Date.now()+86400000).toISOString();
 const input = { version: 0, state: 'followup', assessment: 'unconfirmed', reviewAt, note: 'Revisar el contexto con el equipo.', claim: true };
 test('reports start without a verdict and cannot inject sanctions or guild data', () => {

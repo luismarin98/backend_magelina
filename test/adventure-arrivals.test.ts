@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ChannelType } from 'discord.js';
-import { AdventureConfig } from '../src/database/models/Adventure.js';
-import { AdventureReceipt } from '../src/database/models/AdventureEconomy.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { deliverTravelAnnouncements } from '../src/modules/adventure/worker.js';
+import { AdventureConfig } from '../src/infrastructure/database/models/Adventure.js';
+import { AdventureReceipt } from '../src/infrastructure/database/models/AdventureEconomy.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { deliverTravelAnnouncements } from '../src/infrastructure/adventure/worker.js';
 
 test('arrival notices are delivered without mentions, retry failures and respect disabling announcements', async t => {
   let claimed = false, enabled = true, fail = false, sent = 0, attempts = 1, result: any;

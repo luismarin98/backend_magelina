@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { ChannelType, PermissionsBitField, PermissionFlagsBits as P } from 'discord.js';
-import { AdventureConfig, AdventureMembership } from '../src/database/models/Adventure.js';
-import { adventureIntegrationRoutes, integrationDefaults, joinAnnouncement } from '../src/modules/adventure/integration.js';
-import { deliverAdventureAnnouncements } from '../src/modules/adventure/worker.js';
-import { BotControl } from '../src/database/models/BotControl.js';
+import { AdventureConfig, AdventureMembership } from '../src/infrastructure/database/models/Adventure.js';
+import { adventureIntegrationRoutes, integrationDefaults, joinAnnouncement } from '../src/application/adventure/integration.js';
+import { deliverAdventureAnnouncements } from '../src/infrastructure/adventure/worker.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
 
 test('Discord integration is optional and only queues new game registrations when explicitly enabled', () => {
   assert.equal(integrationDefaults(null).enabled, false);

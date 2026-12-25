@@ -4,10 +4,10 @@ import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
 import { PermissionsBitField, PermissionFlagsBits as P } from 'discord.js';
-import { AdventureCharacter, AdventureConfig, AdventureMembership } from '../src/database/models/Adventure.js';
-import { globalAdventureRoutes } from '../src/modules/adventure/global.js';
-import { adventureRoutes, characterAlias } from '../src/modules/adventure/routes.js';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
+import { AdventureCharacter, AdventureConfig, AdventureMembership } from '../src/infrastructure/database/models/Adventure.js';
+import { globalAdventureRoutes } from '../src/presentation/adventure/global.js';
+import { adventureRoutes, characterAlias } from '../src/presentation/adventure/routes.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
 
 test('character aliases reject invisible characters, empty values and long names', () => {
   assert.equal(characterAlias('  Luna  '), 'Luna');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { capabilities, emptyGrants, resolveAccess, validatePolicy } from '../src/modules/permissions/rules.js';
+import { capabilities, emptyGrants, resolveAccess, validatePolicy } from '../src/domain/permissions/rules.js';
 
 const role = '100000000000000001';
 test('acceso delegado denegado inicialmente; el propietario del servidor conserva el control', () => {
@@ -31,4 +31,14 @@ test('validacion rechaza capacidades desconocidas, IDs invalidos e inyecciones',
   assert.throws(() => validatePolicy({ version: 0, grants: {} }), { status: 400 });
   assert.throws(() => validatePolicy(null), { status: 400 });
   assert.deepEqual(validatePolicy({ ...body, grants: { ...body.grants, 'workflow.read': [role, role] } }).grants['workflow.read'], [role]);
+});
+
+test('todos pueden pedir música solo en su gremio, sin elevar otros permisos', () => {
+  const grants = emptyGrants();
+  grants['music.request'] = [role];
+  grants['music.manage'] = [role];
+  grants['audit.read'] = [role];
+  assert.deepEqual(resolveAccess(false, [], grants, 'member', role),
+    { canConfigure: false, capabilities: ['music.read', 'music.request'] });
+  assert.deepEqual(resolveAccess(false, [], grants, 'member', '100000000000000002').capabilities, []);
 });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Client, Collection, GatewayIntentBits } from 'discord.js';
-import { listBotGuilds } from '../src/discord/bot-guilds.js';
+import { listBotGuilds } from '../src/infrastructure/discord/bot-guilds.js';
 
 test('bot membership listing includes uncached guilds across all Discord pages', async t => {
   const bot = new Client({ intents: [GatewayIntentBits.Guilds] });

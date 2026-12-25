@@ -1,13 +1,13 @@
-import { reportType, supportChannelName } from '../src/modules/support/report-types.js';
+import { reportType, supportChannelName } from '../src/application/support/report-types.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ChannelType, PermissionsBitField, PermissionFlagsBits as P, type Guild, type Interaction } from 'discord.js';
-import { SupportConfig } from '../src/database/models/SupportConfig.js';
-import { SupportTicket } from '../src/database/models/SupportTicket.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { publishSupportPanel, supportPanel } from '../src/modules/support/panel.js';
-import { faqInput, ticketScope, type supportContext } from '../src/modules/support/service.js';
-import { handleSupportInteraction } from '../src/bot/support.js';
+import { SupportConfig } from '../src/infrastructure/database/models/SupportConfig.js';
+import { SupportTicket } from '../src/infrastructure/database/models/SupportTicket.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { publishSupportPanel, supportPanel } from '../src/application/support/panel.js';
+import { faqInput, ticketScope, type supportContext } from '../src/application/support/service.js';
+import { handleSupportInteraction } from '../src/presentation/bot/support.js';
 
 test('self service accepts only explicitly published answers and scopes case visibility', () => {
   assert.deepEqual(faqInput({ version: 0, faqs: [{ question: '¿Cómo obtengo acceso?', answer: 'Consulta las reglas.' }] }), [{ question: '¿Cómo obtengo acceso?', answer: 'Consulta las reglas.' }]);

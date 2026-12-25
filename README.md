@@ -1,5 +1,7 @@
 # Backend
 
+[Índice de archivos y capas](ESTRUCTURA.md)
+
 ## Canales y soporte del gremio
 
 - `GET/POST /api/guilds/:guildId/channels`: consulta los canales visibles y crea canales de texto o voz. Crear requiere Gestionar canales y Gestionar roles del usuario y del bot. El acceso privado deniega Ver canal a @everyone y permite al creador, al bot y a los participantes seleccionados; los administradores de Discord conservan acceso.
@@ -51,7 +53,7 @@ Pendiente: instalar dependencias, fijar resoluciÃ³n con lockfile y comprobar a
 
 La configuracion por servidor se guarda en GuildSettings. Sus endpoints permiten activar solicitudes y conocimiento, configurar avisos y establecer el plazo de revision de soluciones. El historial de cambios conserva actor y valores anteriores y posteriores. Los modulos desactivados permiten consultar datos pero bloquean nuevas operaciones.
 
-Este proyecto contiene sus propios contratos en src/types/contracts.ts y no necesita archivos de la dashboard ni de otras carpetas. Los scripts se ejecutan desde backend. build compila src a dist; start usa dist/index.js. Las credenciales y dependencias se configuran exclusivamente aqui. La dashboard se conecta mediante HTTP y tiene su propia copia de los tipos del contrato de la API.
+Este proyecto contiene sus propios contratos en src/shared/types/contracts.ts y no necesita archivos de la dashboard ni de otras carpetas. Los scripts se ejecutan desde backend. build compila src a dist; start usa dist/index.js. Las credenciales y dependencias se configuran exclusivamente aqui. La dashboard se conecta mediante HTTP y tiene su propia copia de los tipos del contrato de la API.
 
 ## Diagnostico de arranque
 
@@ -182,7 +184,7 @@ Reinicia el backend para cargar cambios de configuracion y codigo.
 
 ### Permisos de invitacion calculados
 
-`src/discord/invitation.ts` declara los requisitos por funcion y reutiliza las opciones de permisos de las plantillas de roles. `/api/bot` publica el enlace OAuth2, la mascara decimal y el recuento de permisos unicos. La dashboard usa ese enlace para todas las invitaciones, incluido el servidor preseleccionado. No se solicita Administrator. Al incorporar funciones que requieran permisos nuevos debe actualizarse el catalogo; el calculo de la mascara es automatico. Este enlace no modifica por si solo permisos de instalaciones existentes ni supera las restricciones de canales o jerarquia de roles.
+`src/infrastructure/discord/invitation.ts` declara los requisitos por funcion y reutiliza las opciones de permisos de las plantillas de roles. `/api/bot` publica el enlace OAuth2, la mascara decimal y el recuento de permisos unicos. La dashboard usa ese enlace para todas las invitaciones, incluido el servidor preseleccionado. No se solicita Administrator. Al incorporar funciones que requieran permisos nuevos debe actualizarse el catalogo; el calculo de la mascara es automatico. Este enlace no modifica por si solo permisos de instalaciones existentes ni supera las restricciones de canales o jerarquia de roles.
 
 
 ## Avisos de musica en Discord

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { supportOverviewPipeline } from '../src/modules/support/overview.js';
+import { supportOverviewPipeline } from '../src/application/support/overview.js';
 
 test('support overview groups all active cases before paginating people', () => {
   const pipeline = supportOverviewPipeline('guild', 'moderators', 2) as any[];

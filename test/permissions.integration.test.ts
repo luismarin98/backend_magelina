@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { GuildPolicy } from '../src/database/models/GuildPolicy.js';
-import { getPolicy, savePolicy, serializePolicy } from '../src/modules/permissions/service.js';
-import { emptyGrants, resolveAccess } from '../src/modules/permissions/rules.js';
+import { GuildPolicy } from '../src/infrastructure/database/models/GuildPolicy.js';
+import { getPolicy, savePolicy, serializePolicy } from '../src/application/permissions/service.js';
+import { emptyGrants, resolveAccess } from '../src/domain/permissions/rules.js';
 
 test('politicas: aislamiento, concurrencia, historial y revocacion', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   await mongoose.connect(process.env.TEST_MONGODB_URI!, { dbName: 'discord_dashboard_workflow_test' });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ChannelType, type Client } from 'discord.js';
-import { createMusicNotifier, musicNoticeMessage, type MusicNotice } from '../src/modules/music/notifications.js';
+import { createMusicNotifier, musicNoticeMessage, type MusicNotice } from '../src/infrastructure/music/notifications.js';
 
 const guildId = '100000000000000001', channelId = '100000000000000002';
 const notice: MusicNotice = {

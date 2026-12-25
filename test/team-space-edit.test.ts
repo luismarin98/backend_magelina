@@ -4,10 +4,10 @@ import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
 import { ChannelType, Collection, PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
-import { teamSpaceRoutes } from '../src/modules/moderation/team-space.js';
-import { TeamSpace } from '../src/database/models/TeamSpace.js';
-import { SystemEvent } from '../src/database/models/BotControl.js';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
+import { teamSpaceRoutes } from '../src/application/moderation/team-space.js';
+import { TeamSpace } from '../src/infrastructure/database/models/TeamSpace.js';
+import { SystemEvent } from '../src/infrastructure/database/models/BotControl.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
 
 test('staff edits require admin and explicit consent for linked channels; unlink never deletes Discord channels', async t => {
   const guildId = '100000000000000001', roleId = '100000000000000002', botId = '100000000000000003', categoryId = '100000000000000004', channelId = '100000000000000005';

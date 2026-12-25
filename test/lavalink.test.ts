@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import type { Client, Guild } from 'discord.js';
 import { LoadType, type LavalinkResponse, type PlayOptions, type Track, type Node as LavalinkNode } from 'shoukaku';
-import { LavalinkYouTube, lavalinkYouTubeTrack, lavalinkOptions, musicEngine, LavalinkRuntime, lavalinkFailure } from '../src/modules/music/lavalink.js';
-import { LavalinkMusicTransport } from '../src/modules/music/lavalink-transport.js';
+import { LavalinkYouTube, lavalinkYouTubeTrack, lavalinkOptions, musicEngine, LavalinkRuntime, lavalinkFailure } from '../src/infrastructure/music/lavalink.js';
+import { LavalinkMusicTransport } from '../src/infrastructure/music/lavalink-transport.js';
 
 const video = 'oOi3oJmfz4o';
 const raw: Track = { encoded: 'encoded-track', pluginInfo: {}, info: { identifier: video, isSeekable: true, author: 'Artist', length: 221000, isStream: false, position: 0, title: 'Song', uri: `https://www.youtube.com/watch?v=${video}`, sourceName: 'youtube' } };

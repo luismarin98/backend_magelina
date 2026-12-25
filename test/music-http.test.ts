@@ -4,14 +4,14 @@ import express from 'express';
 import session from 'express-session';
 import { ChannelType, PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import type { Capability } from '../src/types/contracts.js';
-import type { RequireCapability } from '../src/modules/permissions/access.js';
-import { musicRoutes } from '../src/modules/music/routes.js';
-import { MusicService } from '../src/modules/music/service.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { defaultSettings } from '../src/modules/settings/rules.js';
-import { defaultControls } from '../src/modules/operations/service.js';
+import type { Capability } from '../src/shared/types/contracts.js';
+import type { RequireCapability } from '../src/presentation/permissions/access.js';
+import { musicRoutes } from '../src/presentation/music/routes.js';
+import { MusicService } from '../src/application/music/service.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { defaultSettings } from '../src/domain/settings/rules.js';
+import { defaultControls } from '../src/application/operations/service.js';
 
 test('music HTTP enforces capabilities, membership in voice, bot permissions and private channel visibility', async (t) => {
   const guildId = '100000000000000001', actorId = '100000000000000002', channelId = '100000000000000003';

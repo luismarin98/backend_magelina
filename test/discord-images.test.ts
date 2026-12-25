@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avatarDecoration, discordImage, serializeBot, serializeGuild, serializeSessionUser } from '../src/discord/images.js';
-import { discordRequest } from '../src/auth/discord.js';
+import { avatarDecoration, discordImage, serializeBot, serializeGuild, serializeSessionUser } from '../src/infrastructure/discord/images.js';
+import { discordRequest } from '../src/infrastructure/auth/discord.js';
 
 const hash = '1234567890abcdef1234567890abcdef';
 

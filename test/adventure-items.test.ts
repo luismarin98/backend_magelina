@@ -4,10 +4,10 @@ import { deflateSync } from 'node:zlib';
 import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
-import { pngImage } from '../src/modules/adventure/item-images.js';
-import { adventureItemRoutes, itemInput } from '../src/modules/adventure/items.js';
-import { AdventureItem } from '../src/database/models/AdventureItem.js';
-import { AdventureCharacter, AdventureMembership } from '../src/database/models/Adventure.js';
+import { pngImage } from '../src/infrastructure/adventure/item-images.js';
+import { adventureItemRoutes, itemInput } from '../src/application/adventure/items.js';
+import { AdventureItem } from '../src/infrastructure/database/models/AdventureItem.js';
+import { AdventureCharacter, AdventureMembership } from '../src/infrastructure/database/models/Adventure.js';
 
 function png(width = 2, height = 2) {
   const table = Array.from({ length: 256 }, (_, value) => { let c = value; for (let bit = 0; bit < 8; bit++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { KnowledgeArticle } from '../src/database/models/KnowledgeArticle.js';
-import { createArticle, updateArticle } from '../src/modules/knowledge/service.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { KnowledgeArticle } from '../src/infrastructure/database/models/KnowledgeArticle.js';
+import { createArticle, updateArticle } from '../src/application/knowledge/service.js';
 
 test('soluciones: origen completado, aislamiento, duplicados y version', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   await mongoose.connect(process.env.TEST_MONGODB_URI!, { dbName: 'discord_dashboard_workflow_test' });

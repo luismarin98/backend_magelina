@@ -4,10 +4,10 @@ import express from 'express';
 import session from 'express-session';
 import type { Client } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import { managementRoutes } from '../src/api/management.js';
-import { readConfig } from '../src/config/env.js';
-import { commandCatalog } from '../src/bot/catalog.js';
-import { getMusicService } from '../src/modules/music/service.js';
+import { managementRoutes } from '../src/presentation/api/management.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
+import { commandCatalog } from '../src/presentation/bot/catalog.js';
+import { getMusicService } from '../src/application/music/service.js';
 
 test('anonymous users can read definitions while server data and command publication remain private', async () => {
   const config = readConfig({ MONGODB_URI: 'mongodb://localhost/test', DISCORD_TOKEN: 'synthetic', DISCORD_CLIENT_ID: '100000000000000001', DISCORD_CLIENT_SECRET: 'synthetic', DISCORD_REDIRECT_URI: 'http://localhost/callback', SESSION_SECRET: 'Test-only-AAaa11!!-session-secret-12345678', BOT_OWNER_IDS: '100000000000000001' });

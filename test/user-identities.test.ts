@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Client } from 'discord.js';
 import type { Request, Response } from 'express';
-import { userIdentities } from '../src/discord/user-identities.js';
+import { userIdentities } from '../src/infrastructure/discord/user-identities.js';
 
 test('identidades: valida lotes antes de consultar Discord y elimina duplicados', async () => {
   let calls = 0;

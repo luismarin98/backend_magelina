@@ -1,14 +1,14 @@
 import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { ChannelType, MessageFlags, type Interaction } from 'discord.js';
-import { PanelSessions } from '../src/bot/panel-sessions.js';
-import { handleInteractive, helpPanel, musicSearchPanel } from '../src/bot/interactive.js';
-import { GuildPolicy } from '../src/database/models/GuildPolicy.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { emptyGrants } from '../src/modules/permissions/rules.js';
-import type { MusicState, MusicTrack } from '../src/types/contracts.js';
-import type { MusicService } from '../src/modules/music/service.js';
+import { PanelSessions } from '../src/presentation/bot/panel-sessions.js';
+import { handleInteractive, helpPanel, musicSearchPanel } from '../src/presentation/bot/interactive.js';
+import { GuildPolicy } from '../src/infrastructure/database/models/GuildPolicy.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { emptyGrants } from '../src/domain/permissions/rules.js';
+import type { MusicState, MusicTrack } from '../src/shared/types/contracts.js';
+import type { MusicService } from '../src/application/music/service.js';
 
 const guildId = '100000000000000001', userId = '100000000000000002', roleId = '100000000000000003', channelId = '100000000000000004';
 const config = { ownerIds: [] };

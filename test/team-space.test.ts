@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Collection, PermissionsBitField, PermissionFlagsBits as P, ChannelType, type GuildChannel } from 'discord.js';
-import { spaceInput, privateChannel } from '../src/modules/moderation/team-space-rules.js';
+import { spaceInput, privateChannel } from '../src/domain/moderation/team-space-rules.js';
 const guildId='100000000000000001',roleId='100000000000000002',botId='100000000000000003';
 const input={version:0,roleIds:[roleId],categoryName:'Equipo',categoryId:null,channels:[{key:'notices',name:'avisos',type:'text',channelId:null}]};
 test('space input rejects missing roles, duplicate destinations, injection and wrong notice type',()=>{

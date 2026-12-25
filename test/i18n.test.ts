@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { language,withLanguage,t } from '../src/i18n/index.js';
+import { language,withLanguage,t } from '../src/infrastructure/i18n/index.js';
 const key='Reproductor actualizado. Consulta /musica cola o el dashboard.';
 test('locale selection supports English variants and Spanish fallback',()=>{
  assert.equal(language('en-US'),'en');assert.equal(language('es-419'),'es');assert.equal(language('de'),'es');

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateExpeditions, expeditionCycle, resolveExpeditionStep, prepareEncounters, resolveEnemyEncounter, rollEnemyLoot, CYCLE_MS } from '../src/modules/adventure/expedition-rules.js';
-import { runDto } from '../src/modules/adventure/expeditions.js';
-import { generateCountryExpeditions } from '../src/modules/adventure/expedition-generator.js';
-import { AdventureConfig } from '../src/database/models/Adventure.js';
-import { AdventureOffer } from '../src/database/models/AdventureExpedition.js';
-import { BotControl } from '../src/database/models/BotControl.js';
+import { generateExpeditions, expeditionCycle, resolveExpeditionStep, prepareEncounters, resolveEnemyEncounter, rollEnemyLoot, CYCLE_MS } from '../src/domain/adventure/expedition-rules.js';
+import { runDto } from '../src/application/adventure/expeditions.js';
+import { generateCountryExpeditions } from '../src/domain/adventure/expedition-generator.js';
+import { AdventureConfig } from '../src/infrastructure/database/models/Adventure.js';
+import { AdventureOffer } from '../src/infrastructure/database/models/AdventureExpedition.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
 
 test('procedural definitions are stable per country and six-hour cycle with bounded costs and outcomes', () => {
   const definitions = generateExpeditions('country', 20);

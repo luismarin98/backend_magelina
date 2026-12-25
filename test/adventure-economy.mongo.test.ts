@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { setServers } from 'node:dns/promises';
 import mongoose from 'mongoose';
-import { readConfig } from '../src/config/env.js';
-import { AdventureCharacter } from '../src/database/models/Adventure.js';
-import { AdventureItem } from '../src/database/models/AdventureItem.js';
-import { AdventureInventory, AdventureListing, AdventureReceipt } from '../src/database/models/AdventureEconomy.js';
-import { economyOperation, economyModels } from '../src/modules/adventure/economy.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
+import { AdventureCharacter } from '../src/infrastructure/database/models/Adventure.js';
+import { AdventureItem } from '../src/infrastructure/database/models/AdventureItem.js';
+import { AdventureInventory, AdventureListing, AdventureReceipt } from '../src/infrastructure/database/models/AdventureEconomy.js';
+import { economyOperation, economyModels } from '../src/application/adventure/economy.js';
 
 test('real MongoDB transactions preserve inventory and currency during concurrent purchases and failures', { skip: process.env.ADVENTURE_ECONOMY_MONGO_TEST !== '1', timeout: 60000 }, async t => {
   const config = readConfig();

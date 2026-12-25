@@ -4,10 +4,10 @@ import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
 import { PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
-import { moderationRoutes } from '../src/modules/moderation/routes.js';
-import { ModerationCase } from '../src/database/models/ModerationCase.js';
-import type { ModerationCaseRecord } from '../src/database/models/ModerationCase.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
+import { moderationRoutes } from '../src/presentation/moderation/routes.js';
+import { ModerationCase } from '../src/infrastructure/database/models/ModerationCase.js';
+import type { ModerationCaseRecord } from '../src/infrastructure/database/models/ModerationCase.js';
 
 test('HTTP moderation verifies live authority, prevents repeated sanctions and records uncertain outcomes', async (t) => {
   const guildId = '100000000000000001', actorId = '100000000000000002', targetId = '100000000000000003';

@@ -1,6 +1,6 @@
 import { REST } from 'discord.js';
-import { observeDiscordRest } from '../src/observability/logging.js';
-import { commandDefinitions, commandTarget } from '../src/bot/registration.js';
+import { observeDiscordRest } from '../src/infrastructure/observability/logging.js';
+import { commandDefinitions, commandTarget } from '../src/presentation/bot/registration.js';
 
 // El mismo destino que el Centro de control: global en producción, gremio de pruebas en desarrollo.
 const { DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_TEST_GUILD_ID } = process.env;

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
-import { CommandRegistration, commandDefinitions, commandTarget, subcommandPaths, type CommandRest } from '../src/bot/registration.js';
-import { commandRoutes } from '../src/modules/operations/commands.js';
-import { readConfig } from '../src/config/env.js';
-import { SystemEvent } from '../src/database/models/BotControl.js';
+import { CommandRegistration, commandDefinitions, commandTarget, subcommandPaths, type CommandRest } from '../src/presentation/bot/registration.js';
+import { commandRoutes } from '../src/application/operations/commands.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
+import { SystemEvent } from '../src/infrastructure/database/models/BotControl.js';
 
 const application = '100000000000000001', guild = '100000000000000002';
 test('pending subcommands compare live options in the exact destination without writing', async () => {

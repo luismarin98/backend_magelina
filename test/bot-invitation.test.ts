@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PermissionFlagsBits as P } from 'discord.js';
-import { botInvitation } from '../src/discord/invitation.js';
-import { permissionOptions } from '../src/modules/roles/rules.js';
+import { botInvitation } from '../src/infrastructure/discord/invitation.js';
+import { permissionOptions } from '../src/domain/roles/rules.js';
 
 test('invitation computes a deduplicated feature permission mask without Administrator', () => {
   const invite = botInvitation('100000000000000001');

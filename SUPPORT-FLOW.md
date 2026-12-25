@@ -119,13 +119,13 @@ Estos canales generales no son casos de soporte y no deberían heredar automáti
 
 ## Código revisado
 
-- [Solicitudes, asignaciones y permisos](src/modules/support/service.ts)
-- [API de soporte y cierre](src/modules/support/routes.ts)
-- [Panel de Discord](src/modules/support/panel.ts)
-- [Interacciones del usuario](src/bot/support.ts)
-- [Archivo y eliminación](src/modules/support/transcript.ts)
-- [Datos del caso](src/database/models/SupportTicket.ts)
-- Dashboard: `../dashboard_magelina/src/components/GuildSupport.tsx`, `SupportOverview.tsx` y `SupportHelp.tsx`.
+- [Solicitudes, asignaciones y permisos](src/application/support/service.ts)
+- [API de soporte y cierre](src/presentation/support/routes.ts)
+- [Panel de Discord](src/application/support/panel.ts)
+- [Interacciones del usuario](src/presentation/bot/support.ts)
+- [Archivo y eliminación](src/application/support/transcript.ts)
+- [Datos del caso](src/infrastructure/database/models/SupportTicket.ts)
+- Dashboard: `../dashboard_magelina/src/presentation/support/GuildSupport.tsx`, `SupportOverview.tsx` y `SupportHelp.tsx`.
 
 Los tipos disponibles son Consulta general, Problema técnico, Acceso y permisos, Reporte de usuario y Otro. El tipo se guarda con el caso. Los casos anteriores se interpretan como Consulta general. Al mover canales bajo la categoría se conservan sus permisos propios; los casos privados no heredan acceso público. Publicar otra vez reutiliza la categoría y actualiza el panel.
 

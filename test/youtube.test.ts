@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
-import { YouTubeExtractor, normalizeYouTube, youtubeId, youtubeRequestId, youtubeFailure, type ExtractorSpawner } from '../src/modules/music/youtube.js';
-import { MusicSources, musicTrackId } from '../src/modules/music/sources.js';
+import { YouTubeExtractor, normalizeYouTube, youtubeId, youtubeRequestId, youtubeFailure, type ExtractorSpawner } from '../src/infrastructure/music/youtube.js';
+import { MusicSources, musicTrackId } from '../src/infrastructure/music/sources.js';
 const video = 'YE7VzlLtp-4';
 const metadata = { id: video, title: 'Big Buck Bunny', channel: 'Blender', duration: 596, availability: 'public', age_limit: 0, is_live: false };
 class FakeChild extends EventEmitter {

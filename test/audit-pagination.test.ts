@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { Collection, PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
-import { auditRoutes } from '../src/modules/audit/routes.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { defaultSettings } from '../src/modules/settings/rules.js';
-import { defaultControls } from '../src/modules/operations/service.js';
+import { auditRoutes } from '../src/presentation/audit/routes.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { defaultSettings } from '../src/domain/settings/rules.js';
+import { defaultControls } from '../src/application/operations/service.js';
 
 test('audit pages contain ten entries, retain Discord filters and stop at the final page', async t => {
   const guildId = '100000000000000001', actorId = '100000000000000002';

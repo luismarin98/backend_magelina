@@ -1,7 +1,7 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PermissionsBitField, PermissionFlagsBits as P, type GuildMember } from 'discord.js';
-import { allowedActions, canReview, validateCase } from '../src/modules/moderation/rules.js';
+import { allowedActions, canReview, validateCase } from '../src/domain/moderation/rules.js';
 function member(id: string, rank: number, permissions = 0n, bot = false): GuildMember {
   return { id, user: { bot }, permissions: new PermissionsBitField(permissions), roles: { highest: { rank, comparePositionTo: (other: { rank: number }) => rank - other.rank } } } as unknown as GuildMember;
 }

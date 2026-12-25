@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { workflowLog, teamSummaryLog, automationLog } from '../src/discord/log-messages.js';
-import { notifyChange } from '../src/modules/workflow/service.js';
+import { workflowLog, teamSummaryLog, automationLog } from '../src/infrastructure/discord/log-messages.js';
+import { notifyChange } from '../src/application/workflow/service.js';
 const guildId='100000000000000001',actorId='100000000000000002';
 test('workflow cards show state, actor, assignee, reference and event time without pinging',()=>{
  const at=new Date('2026-10-27T20:00:00Z');

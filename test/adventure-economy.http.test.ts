@@ -4,9 +4,9 @@ import express from 'express';
 import session from 'express-session';
 import type { AddressInfo } from 'node:net';
 import mongoose from 'mongoose';
-import { AdventureCharacter } from '../src/database/models/Adventure.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { globalAdventureRoutes } from '../src/modules/adventure/global.js';
+import { AdventureCharacter } from '../src/infrastructure/database/models/Adventure.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { globalAdventureRoutes } from '../src/presentation/adventure/global.js';
 
 test('economy API requires an authenticated character and rejects client-defined balances, recipes and owners', async t => {
   let signedIn = false, registered = true, transactions = 0;

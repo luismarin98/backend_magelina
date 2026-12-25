@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { PassThrough } from 'node:stream';
 import { createAudioResource, createAudioPlayer, StreamType, NoSubscriberBehavior, AudioPlayerStatus, entersState } from '@discordjs/voice';
-import { createStreamingPlayer } from '../src/modules/music/transport.js';
+import { createStreamingPlayer } from '../src/infrastructure/music/transport.js';
 
 test('a brief audio delivery gap does not end the streaming player and playback resumes', { timeout: 5000 }, async t => {
   const stream = new PassThrough({ objectMode: true }), baselineStream = new PassThrough({ objectMode: true });

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { AdventureCharacter, AdventureConfig, AdventureMembership } from '../src/database/models/Adventure.js';
-import { AdventureItem } from '../src/database/models/AdventureItem.js';
-import { AdventureInventory, AdventureListing, AdventureReceipt } from '../src/database/models/AdventureEconomy.js';
-import { economyOperation } from '../src/modules/adventure/economy.js';
-import { baseItems, craft, positiveInteger, changeCoins, changeStack, ECONOMY } from '../src/modules/adventure/economy-rules.js';
+import { AdventureCharacter, AdventureConfig, AdventureMembership } from '../src/infrastructure/database/models/Adventure.js';
+import { AdventureItem } from '../src/infrastructure/database/models/AdventureItem.js';
+import { AdventureInventory, AdventureListing, AdventureReceipt } from '../src/infrastructure/database/models/AdventureEconomy.js';
+import { economyOperation } from '../src/application/adventure/economy.js';
+import { baseItems, craft, positiveInteger, changeCoins, changeStack, ECONOMY } from '../src/domain/adventure/economy-rules.js';
 
 test('crafting validates entire recipe before consuming materials, bounds quantities and protects balances', () => {
   const stacks = new Map([['wood', 2], ['herb', 1]]);

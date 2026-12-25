@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { AutomationRule, AutomationJob } from '../src/database/models/Automation.js';
-import { Project } from '../src/database/models/Project.js';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { KnowledgeArticle } from '../src/database/models/KnowledgeArticle.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { BotControl, SystemEvent } from '../src/database/models/BotControl.js';
-import { defaultSettings } from '../src/modules/settings/rules.js';
-import { createAutomationWorker } from '../src/modules/automations/worker.js';
+import { AutomationRule, AutomationJob } from '../src/infrastructure/database/models/Automation.js';
+import { Project } from '../src/infrastructure/database/models/Project.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { KnowledgeArticle } from '../src/infrastructure/database/models/KnowledgeArticle.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { BotControl, SystemEvent } from '../src/infrastructure/database/models/BotControl.js';
+import { defaultSettings } from '../src/domain/settings/rules.js';
+import { createAutomationWorker } from '../src/infrastructure/automations/worker.js';
 
 test('cola: deduplicacion, leases, recuperacion, pausas y cancelacion', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   await mongoose.connect(process.env.TEST_MONGODB_URI!, { dbName: 'discord_dashboard_automations_test' });

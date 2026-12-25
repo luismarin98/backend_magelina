@@ -4,15 +4,15 @@ import express from 'express';
 import session from 'express-session';
 import mongoose from 'mongoose';
 import type { AddressInfo } from 'node:net';
-import type { RequireCapability } from '../src/modules/permissions/access.js';
-import { projectRoutes } from '../src/modules/projects/routes.js';
-import { collaborationRoutes } from '../src/modules/collaboration/routes.js';
-import { resolveAccess, emptyGrants } from '../src/modules/permissions/rules.js';
-import { Project } from '../src/database/models/Project.js';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { CollaborationProfile, Mentorship } from '../src/database/models/Collaboration.js';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { BotControl } from '../src/database/models/BotControl.js';
+import type { RequireCapability } from '../src/presentation/permissions/access.js';
+import { projectRoutes } from '../src/presentation/projects/routes.js';
+import { collaborationRoutes } from '../src/presentation/collaboration/routes.js';
+import { resolveAccess, emptyGrants } from '../src/domain/permissions/rules.js';
+import { Project } from '../src/infrastructure/database/models/Project.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { CollaborationProfile, Mentorship } from '../src/infrastructure/database/models/Collaboration.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
 
 test('HTTP de modulos: vinculos aislados, consentimiento y versiones', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   await mongoose.connect(process.env.TEST_MONGODB_URI!, { dbName: 'discord_dashboard_features_test' });

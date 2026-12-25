@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { createRequest, changeRequest, notifyChange } from '../src/modules/workflow/service.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { createRequest, changeRequest, notifyChange } from '../src/application/workflow/service.js';
 
 test('aislamiento, duplicados y cambios concurrentes en MongoDB', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   // Base exclusiva de pruebas: nunca usa la base de datos configurada para la app.

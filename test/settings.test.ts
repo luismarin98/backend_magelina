@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultSettings, validateSettings, assertModuleEnabled, changedSettings } from '../src/modules/settings/rules.js';
+import { defaultSettings, validateSettings, assertModuleEnabled, changedSettings } from '../src/domain/settings/rules.js';
 
 test('los valores iniciales preservan el funcionamiento de los modulos existentes', () => {
   const settings = defaultSettings();

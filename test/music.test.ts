@@ -1,13 +1,13 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Guild } from 'discord.js';
-import { AudiusProvider, normalizeTrack, trackId, type MusicProvider } from '../src/modules/music/audius.js';
-import { publicAddress, audioUrl } from '../src/modules/music/network.js';
-import { MusicService } from '../src/modules/music/service.js';
-import type { MusicTransport } from '../src/modules/music/transport.js';
-import { emptyGrants, resolveAccess } from '../src/modules/permissions/rules.js';
-import type { MusicTrack } from '../src/types/contracts.js';
-import type { MusicNotice, MusicNotifier } from '../src/modules/music/notifications.js';
+import { AudiusProvider, normalizeTrack, trackId, type MusicProvider } from '../src/infrastructure/music/audius.js';
+import { publicAddress, audioUrl } from '../src/infrastructure/music/network.js';
+import { MusicService } from '../src/application/music/service.js';
+import type { MusicTransport } from '../src/infrastructure/music/transport.js';
+import { emptyGrants, resolveAccess } from '../src/domain/permissions/rules.js';
+import type { MusicTrack } from '../src/shared/types/contracts.js';
+import type { MusicNotice, MusicNotifier } from '../src/infrastructure/music/notifications.js';
 
 const raw = { id: 'abc12', title: 'Tema de prueba', duration: 90, is_streamable: true, is_available: true, is_gated: false, stream_conditions: null, is_unlisted: false, user: { name: 'Artista' }, permalink: '/artista/tema' };
 const track = normalizeTrack(raw)!;

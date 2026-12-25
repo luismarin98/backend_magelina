@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateArticle, validateVersion, escapeSearch } from '../src/modules/knowledge/rules.js';
+import { validateArticle, validateVersion, escapeSearch } from '../src/domain/knowledge/rules.js';
 
 const input = { sourceItemId: '1234567890abcdef12345678', title: ' Solucion ', content: ' Pasos ', tags: ['Node', 'node', ' API '] };
 

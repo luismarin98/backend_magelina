@@ -4,10 +4,10 @@ import express from 'express';
 import session from 'express-session';
 import { Collection, PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
-import { teamSpaceRoutes } from '../src/modules/moderation/team-space.js';
-import { TeamSpace } from '../src/database/models/TeamSpace.js';
-import { SystemEvent } from '../src/database/models/BotControl.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
+import { teamSpaceRoutes } from '../src/application/moderation/team-space.js';
+import { TeamSpace } from '../src/infrastructure/database/models/TeamSpace.js';
+import { SystemEvent } from '../src/infrastructure/database/models/BotControl.js';
 test('HTTP space preparation requires live authority, creates private channels and refuses a repeated version',async(t)=>{
  const guildId='100000000000000001',actorId='100000000000000002',roleId='100000000000000003',botId='100000000000000004';
  let actorBits:bigint=P.ModerateMembers,creates=0;

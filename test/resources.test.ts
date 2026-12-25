@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpuQuota, cpuCoresUsed, readContainerResources, resourceBudget, createResourceMonitor } from '../src/modules/operations/resources.js';
+import { cpuQuota, cpuCoresUsed, readContainerResources, resourceBudget, createResourceMonitor } from '../src/infrastructure/operations/resources.js';
 
 const fixture = (files: Record<string, string>) => async (path: string) => files[path] ?? null;
 test('CPU uses elapsed wall time and quota rather than the host CPU count', () => {

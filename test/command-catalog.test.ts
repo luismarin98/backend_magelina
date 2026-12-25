@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { commandCatalog } from '../src/bot/catalog.js';
-import { commandDefinitions } from '../src/bot/registration.js';
+import { commandCatalog } from '../src/presentation/bot/catalog.js';
+import { commandDefinitions } from '../src/presentation/bot/registration.js';
 
 test('el catálogo cubre cada definición publicable y explica las acciones de mensajes', () => {
   const { commands } = commandCatalog();

@@ -4,12 +4,12 @@ import express from 'express';
 import session from 'express-session';
 import { Client, Collection, GatewayIntentBits } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import { guildAuthorization } from '../src/modules/permissions/access.js';
-import { capabilities, emptyGrants, resolveAccess } from '../src/modules/permissions/rules.js';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { GuildPolicy } from '../src/database/models/GuildPolicy.js';
-import { defaultControls } from '../src/modules/operations/service.js';
-import { roleRoutes } from '../src/modules/roles/routes.js';
+import { guildAuthorization } from '../src/presentation/permissions/access.js';
+import { capabilities, emptyGrants, resolveAccess } from '../src/domain/permissions/rules.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { GuildPolicy } from '../src/infrastructure/database/models/GuildPolicy.js';
+import { defaultControls } from '../src/application/operations/service.js';
+import { roleRoutes } from '../src/presentation/roles/routes.js';
 
 const ownerId = '100000000000000001'; const memberId = '100000000000000002'; const guildId = '100000000000000003';
 

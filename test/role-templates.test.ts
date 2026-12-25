@@ -1,7 +1,7 @@
 ﻿import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { permissionBits, templateFor, templateGrants } from '../src/modules/roles/rules.js';
-import { emptyGrants, resolveAccess, capabilities } from '../src/modules/permissions/rules.js';
+import { permissionBits, templateFor, templateGrants } from '../src/domain/roles/rules.js';
+import { emptyGrants, resolveAccess, capabilities } from '../src/domain/permissions/rules.js';
 
 test('administrator template grants operational modules without guild governance', () => {
   const role = '111111111111111111';

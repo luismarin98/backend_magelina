@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ConfigError, readConfig } from '../src/config/env.js';
-import { startupErrorMessage } from '../src/config/startup-error.js';
+import { ConfigError, readConfig } from '../src/infrastructure/config/env.js';
+import { startupErrorMessage } from '../src/infrastructure/config/startup-error.js';
 
 test('el arranque identifica variables faltantes sin mostrar valores de entorno', () => {
   assert.throws(() => readConfig({}), (error: unknown) => {

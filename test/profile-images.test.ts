@@ -4,9 +4,9 @@ import express from 'express';
 import session from 'express-session';
 import type { SessionData } from 'express-session';
 import type { AddressInfo } from 'node:net';
-import { authRoutes } from '../src/auth/routes.js';
-import { readConfig } from '../src/config/env.js';
-import { BotControl } from '../src/database/models/BotControl.js';
+import { authRoutes } from '../src/presentation/auth/routes.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
 
 test('las sesiones existentes reciben imagenes sin renovar la cookie ni exponer tokens', async (t) => {
   const userId = '100000000000000001'; const hash = '1234567890abcdef1234567890abcdef';

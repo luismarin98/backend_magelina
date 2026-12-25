@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { setServers } from 'node:dns/promises';
 import mongoose from 'mongoose';
-import { readConfig } from '../src/config/env.js';
-import { expeditionModels, expeditionOperation } from '../src/modules/adventure/expeditions.js';
-import { economyModels, economyOperation } from '../src/modules/adventure/economy.js';
-import { generateExpeditions } from '../src/modules/adventure/expedition-rules.js';
+import { readConfig } from '../src/infrastructure/config/env.js';
+import { expeditionModels, expeditionOperation } from '../src/application/adventure/expeditions.js';
+import { economyModels, economyOperation } from '../src/application/adventure/economy.js';
+import { generateExpeditions } from '../src/domain/adventure/expedition-rules.js';
 
 test('real transactions allow one expedition and exactly one reward claim with durable stages and rollback', { skip: process.env.ADVENTURE_EXPEDITION_MONGO_TEST !== '1', timeout: 120000 }, async t => {
   const config = readConfig(), prefix = `tmp_exp_${randomUUID().replaceAll('-', '').slice(0, 12)}_`;

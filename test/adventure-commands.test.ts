@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MessageFlags, type Interaction } from 'discord.js';
-import { handleAdventure } from '../src/bot/adventure.js';
-import { adventureServices as services } from '../src/bot/commands/adventure/services.js';
-import { adventureCommands } from '../src/bot/commands/adventure/index.js';
-import { workflowError } from '../src/modules/workflow/rules.js';
+import { handleAdventure } from '../src/presentation/bot/adventure.js';
+import { adventureServices as services } from '../src/presentation/bot/commands/adventure/services.js';
+import { adventureCommands } from '../src/presentation/bot/commands/adventure/index.js';
+import { workflowError } from '../src/domain/workflow/rules.js';
 
 const userId = '100000000000000001', guildId = '100000000000000002';
 function interaction(name: string, options: Record<string, unknown> = {}, kind = 'slash', actor = userId, guild = guildId) {

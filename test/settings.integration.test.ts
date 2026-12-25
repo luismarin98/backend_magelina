@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { GuildSettings } from '../src/database/models/GuildSettings.js';
-import { WorkItem } from '../src/database/models/WorkItem.js';
-import { KnowledgeArticle } from '../src/database/models/KnowledgeArticle.js';
-import { defaultSettings } from '../src/modules/settings/rules.js';
-import { getSettings, saveSettings, requireModule } from '../src/modules/settings/service.js';
-import { createRequest, changeRequest } from '../src/modules/workflow/service.js';
-import { createArticle } from '../src/modules/knowledge/service.js';
+import { GuildSettings } from '../src/infrastructure/database/models/GuildSettings.js';
+import { WorkItem } from '../src/infrastructure/database/models/WorkItem.js';
+import { KnowledgeArticle } from '../src/infrastructure/database/models/KnowledgeArticle.js';
+import { defaultSettings } from '../src/domain/settings/rules.js';
+import { getSettings, saveSettings, requireModule } from '../src/application/settings/service.js';
+import { createRequest, changeRequest } from '../src/application/workflow/service.js';
+import { createArticle } from '../src/application/knowledge/service.js';
 
 test('configuracion: primer guardado concurrente, aislamiento y aplicacion real', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   await mongoose.connect(process.env.TEST_MONGODB_URI!, { dbName: 'discord_dashboard_workflow_test' });

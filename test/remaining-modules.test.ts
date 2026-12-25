@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectFields } from '../src/modules/projects/routes.js';
-import { profileFields } from '../src/modules/collaboration/routes.js';
-import { ruleFields } from '../src/modules/automations/service.js';
-import { retryDelay } from '../src/modules/automations/worker.js';
-import { defaultControls, validateControls } from '../src/modules/operations/service.js';
-import { resolveAccess, emptyGrants } from '../src/modules/permissions/rules.js';
-import { date, cursor } from '../src/modules/common/input.js';
+import { projectFields } from '../src/presentation/projects/routes.js';
+import { profileFields } from '../src/presentation/collaboration/routes.js';
+import { ruleFields } from '../src/application/automations/service.js';
+import { retryDelay } from '../src/infrastructure/automations/worker.js';
+import { defaultControls, validateControls } from '../src/application/operations/service.js';
+import { resolveAccess, emptyGrants } from '../src/domain/permissions/rules.js';
+import { date, cursor } from '../src/presentation/common/input.js';
 
 test('proyectos: campos, limites y fechas con zona horaria', () => {
   const input = { title: ' Proyecto ', description: '', objectives: ['Objetivo'], dueAt: '2026-11-01T12:00:00Z' };

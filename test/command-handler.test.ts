@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Interaction } from 'discord.js';
-import { commandRegistry, commandDefinitions, commandsByKey, commandKey, indexCommands } from '../src/bot/commands/registry.js';
-import { dispatchInteraction, type InteractionHandlers } from '../src/bot/handler.js';
+import { commandRegistry, commandDefinitions, commandsByKey, commandKey, indexCommands } from '../src/presentation/bot/commands/registry.js';
+import { dispatchInteraction, type InteractionHandlers } from '../src/presentation/bot/handler.js';
 
 function interaction(kind: string, fields: Record<string, unknown> = {}) {
   return {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import { Client, Collection, GatewayIntentBits } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import { adminGuildRoutes } from '../src/api/admin-guilds.js';
+import { adminGuildRoutes } from '../src/presentation/api/admin-guilds.js';
 
 test('admin guild listing is independent from MongoDB and details are fetched only when requested', async t => {
   const bot = new Client({ intents: [GatewayIntentBits.Guilds] });

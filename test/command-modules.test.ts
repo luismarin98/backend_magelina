@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { subcommands as music } from '../src/bot/commands/music/index.js';
-import { subcommands as community } from '../src/bot/commands/community/index.js';
-import { subcommands as games } from '../src/bot/commands/entertainment/index.js';
-import { execute as youtube } from '../src/bot/commands/music/youtube.js';
-import { execute as retirar } from '../src/bot/commands/music/retirar.js';
-import type { MusicContext } from '../src/bot/commands/music/context.js';
+import { subcommands as music } from '../src/presentation/bot/commands/music/index.js';
+import { subcommands as community } from '../src/presentation/bot/commands/community/index.js';
+import { subcommands as games } from '../src/presentation/bot/commands/entertainment/index.js';
+import { execute as youtube } from '../src/presentation/bot/commands/music/youtube.js';
+import { execute as retirar } from '../src/presentation/bot/commands/music/retirar.js';
+import type { MusicContext } from '../src/presentation/bot/commands/music/context.js';
 
 test('each subcommand module provides an executable action with a unique definition', () => {
   for (const modules of [music, community, games]) {

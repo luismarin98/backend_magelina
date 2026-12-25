@@ -1,17 +1,17 @@
-import { SupportAgent } from '../src/database/models/SupportAgent.js';
-import { SupportConfig } from '../src/database/models/SupportConfig.js';
+import { SupportAgent } from '../src/infrastructure/database/models/SupportAgent.js';
+import { SupportConfig } from '../src/infrastructure/database/models/SupportConfig.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
 import session from 'express-session';
 import { Collection, ChannelType, PermissionFlagsBits as P, PermissionsBitField, type Guild } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
-import { channelRoutes } from '../src/modules/channels/routes.js';
-import { channelInput, privateOverwrites } from '../src/modules/channels/service.js';
-import { supportRoutes } from '../src/modules/support/routes.js';
-import { SupportMessage } from '../src/database/models/SupportMessage.js';
-import { SupportTicket } from '../src/database/models/SupportTicket.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
+import { channelRoutes } from '../src/presentation/channels/routes.js';
+import { channelInput, privateOverwrites } from '../src/application/channels/service.js';
+import { supportRoutes } from '../src/presentation/support/routes.js';
+import { SupportMessage } from '../src/infrastructure/database/models/SupportMessage.js';
+import { SupportTicket } from '../src/infrastructure/database/models/SupportTicket.js';
 
 const adminId = '100000000000000088';
 const guildId = '100000000000000001', userId = '100000000000000002', moderatorId = '100000000000000003', botId = '100000000000000004', staffRoleId = '100000000000000005', otherId = '100000000000000006';

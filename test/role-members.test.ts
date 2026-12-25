@@ -4,8 +4,8 @@ import express from 'express';
 import session from 'express-session';
 import { Collection, PermissionsBitField, PermissionFlagsBits as P, type Guild } from 'discord.js';
 import type { AddressInfo } from 'node:net';
-import type { guildAuthorization } from '../src/modules/permissions/access.js';
-import { roleRoutes } from '../src/modules/roles/routes.js';
+import type { guildAuthorization } from '../src/presentation/permissions/access.js';
+import { roleRoutes } from '../src/presentation/roles/routes.js';
 
 test('role members require live administrator authority and role hierarchy for assignment', async () => {
   const guildId = '100000000000000001', actorId = '100000000000000002', roleId = '100000000000000003', memberId = '100000000000000004';

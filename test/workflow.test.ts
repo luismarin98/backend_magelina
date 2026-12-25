@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { transitions, validateChange } from '../src/modules/workflow/rules.js';
+import { transitions, validateChange } from '../src/domain/workflow/rules.js';
 
 test('una solicitud solo se convierte en tarea al aceptarla', () => {
   assert.deepEqual(transitions.submitted, ['accepted', 'rejected']);

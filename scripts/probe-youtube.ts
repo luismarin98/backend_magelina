@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pipeline } from 'node:stream/promises';
-import { YouTubeExtractor } from '../src/modules/music/youtube.js';
+import { YouTubeExtractor } from '../src/infrastructure/music/youtube.js';
 
 const searchMode = process.argv[2] === '--search';
 const input = process.argv[searchMode ? 3 : 2];

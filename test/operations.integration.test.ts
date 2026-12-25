@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
-import { BotControl } from '../src/database/models/BotControl.js';
-import { defaultControls, assertAvailable, saveControls } from '../src/modules/operations/service.js';
-import { effectiveRole } from '../src/modules/operations/roles.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
+import { defaultControls, assertAvailable, saveControls } from '../src/application/operations/service.js';
+import { effectiveRole } from '../src/application/operations/roles.js';
 
 test('controles globales: mantenimiento, bloqueo e historial atomico', { skip: !process.env.TEST_MONGODB_URI }, async () => {
   // Base exclusiva para la politica singleton; requiere estar vacia.

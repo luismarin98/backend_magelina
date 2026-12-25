@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Interaction } from 'discord.js';
-import { newGame, playGame } from '../src/bot/game-rules.js';
-import { GamePanels, gameView, gamesCommand, handleGames } from '../src/bot/games.js';
-import { BotControl } from '../src/database/models/BotControl.js';
+import { newGame, playGame } from '../src/presentation/bot/game-rules.js';
+import { GamePanels, gameView, gamesCommand, handleGames } from '../src/presentation/bot/games.js';
+import { BotControl } from '../src/infrastructure/database/models/BotControl.js';
 
 const userId = '100000000000000001', guildId = '100000000000000002', channelId = '100000000000000003';
 function firstButton(payload: ReturnType<typeof gameView>) {
